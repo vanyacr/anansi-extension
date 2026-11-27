@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anansi Adaptive Web</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="../../icons/icon32.png" alt="" class="logo" />
+        <div>
+          <h1>Anansi</h1>
+          <p class="subtitle">Adaptive Web Weaver</p>
+        </div>
+      </div>
+      <label class="switch" title="Enable or pause Anansi">
+        <input type="checkbox" id="toggle-enabled" aria-label="Enable Anansi" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="stats-bar" aria-live="polite">
+      <span class="chip" id="stat-time">-- min read</span>
+      <span class="chip" id="stat-load">Load: --</span>
+      <span class="chip chip-host" id="stat-host">Current tab</span>
+    </section>
+
+    <section class="section">
+      <h2 class="section-label">Cognitive Modes</h2>
+      <div class="preset-grid" role="group" aria-label="Cognitive mode presets">
+        <button type="button" class="preset-btn" data-preset="off">Original</button>
+        <button type="button" class="preset-btn" data-preset="adhd">ADHD Focus</button>
+        <button type="button" class="preset-btn" data-preset="dyslexia">Dyslexia Ease</button>
+        <button type="button" class="preset-btn" data-preset="calm">Sensory Calm</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-label">AI &amp; Comprehension Tools</h2>
+      <div class="action-grid">
+        <button type="button" class="action-btn" id="btn-summarize">TL;DR Summary</button>
+        <button type="button" class="action-btn" id="btn-simplify">Bite-Size Text</button>
+        <button type="button" class="action-btn" id="btn-tts">Read Aloud</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-label">Reading Aids</h2>
+      <div class="toggle-list">
+        <label class="toggle-row">
+          <span>Bionic Fixation</span>
+          <input type="checkbox" id="opt-bionic" />
+        </label>
+        <label class="toggle-row">
+          <span>Focus Reading Ruler</span>
+          <input type="checkbox" id="opt-ruler" />
+        </label>
+        <label class="toggle-row">
+          <span>Dyslexia-Friendly Font</span>
+          <input type="checkbox" id="opt-font" />
+        </label>
+        <label class="toggle-row">
+          <span>Reduce Sidebars &amp; Clutter</span>
+          <input type="checkbox" id="opt-clutter" />
+        </label>
+        <label class="toggle-row">
+          <span>Sensory Calm (Low Motion)</span>
+          <input type="checkbox" id="opt-calm" />
+        </label>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-label">Typography &amp; Tint</h2>
+      <div class="controls-stack">
+        <label class="range-row">
+          <span>Line Height <strong id="val-line">1.6</strong></span>
+          <input type="range" id="range-line" min="1.2" max="2.4" step="0.1" />
+        </label>
+        <label class="range-row">
+          <span>Letter Spacing <strong id="val-letter">0.02em</strong></span>
+          <input type="range" id="range-letter" min="0" max="0.18" step="0.01" />
+        </label>
+        <label class="select-row">
+          <span>Color Overlay</span>
+          <select id="select-tint">
+            <option value="none">None</option>
+            <option value="cream">Warm Cream</option>
+            <option value="sage">Soft Sage</option>
+            <option value="sky">Pastel Blue</option>
+            <option value="night">Low-Glare Dark</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <button type="button" class="link-btn" id="btn-save-site">Save for this site</button>
+      <button type="button" class="link-btn" id="btn-options">AI &amp; Settings</button>
+    </footer>
+    <p class="status-msg" id="status-msg" role="status"></p>
+  </main>
+
+  <script src="../shared/defaults.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

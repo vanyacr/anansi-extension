@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anansi Settings &amp; AI Configuration</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <img src="../../icons/icon48.png" alt="Anansi Logo" class="logo" />
+      <div>
+        <h1>Anansi Settings</h1>
+        <p>Configure AI comprehension tools, reading defaults, and per-site profiles.</p>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>AI Comprehension Engine</h2>
+      <p class="hint">
+        Anansi includes a built-in local extractive engine that works completely offline.
+        Optionally connect a Google Gemini API key for generative plain-language rewrites and deeper TL;DR bullets.
+      </p>
+
+      <label class="field">
+        <span>Summarization &amp; Simplification Mode</span>
+        <select id="ai-provider">
+          <option value="local">Local Extractive Engine (Private &amp; Offline)</option>
+          <option value="gemini">Google Gemini API (BYOK)</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Gemini API Key (stored locally in Chrome sync storage)</span>
+        <input type="password" id="gemini-key" placeholder="AIza..." autocomplete="off" />
+      </label>
+
+      <label class="field">
+        <span>Gemini Model</span>
+        <input type="text" id="gemini-model" value="gemini-2.5-flash" />
+      </label>
+    </section>
+
+    <section class="card">
+      <h2>Reading &amp; Focus Calibration</h2>
+      <div class="grid-2">
+        <label class="field">
+          <span>Bionic Fixation Strength (<strong id="val-bionic">45%</strong>)</span>
+          <input type="range" id="bionic-strength" min="0.25" max="0.65" step="0.05" />
+        </label>
+        <label class="field">
+          <span>Read-Aloud Speed (<strong id="val-tts">1.0x</strong>)</span>
+          <input type="range" id="tts-rate" min="0.7" max="1.8" step="0.05" />
+        </label>
+        <label class="field">
+          <span>Focus Ruler Window Height (<strong id="val-ruler-h">110px</strong>)</span>
+          <input type="range" id="ruler-height" min="60" max="240" step="10" />
+        </label>
+        <label class="field">
+          <span>Focus Dimming Opacity (<strong id="val-ruler-dim">55%</strong>)</span>
+          <input type="range" id="ruler-dim" min="0.2" max="0.85" step="0.05" />
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Saved Site Overrides</h2>
+      <div id="site-list" class="site-list"></div>
+    </section>
+
+    <section class="card">
+      <h2>Keyboard Shortcuts</h2>
+      <ul class="shortcut-list">
+        <li><code>Alt + Shift + A</code> — Toggle Anansi on the current page</li>
+        <li><code>Alt + Shift + F</code> — Toggle Focus Reading Ruler</li>
+      </ul>
+    </section>
+
+    <div class="actions">
+      <button type="button" id="btn-save" class="primary-btn">Save Settings</button>
+      <button type="button" id="btn-reset" class="secondary-btn">Reset to Defaults</button>
+      <span id="save-status" class="save-status" role="status"></span>
+    </div>
+  </main>
+
+  <script src="../shared/defaults.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,286 @@
+/* Anansi Adaptive Content Stylesheet */
+
+:root {
+  --anansi-letter-spacing: 0em;
+  --anansi-word-spacing: 0em;
+  --anansi-line-height: 1.5;
+  --anansi-ruler-dim: 0.55;
+}
+
+/* Dyslexia-friendly spacing & typography */
+html.anansi-active body,
+html.anansi-active p,
+html.anansi-active li,
+html.anansi-active article,
+html.anansi-active section,
+html.anansi-active blockquote,
+html.anansi-active dd,
+html.anansi-active dt {
+  letter-spacing: var(--anansi-letter-spacing) !important;
+  word-spacing: var(--anansi-word-spacing) !important;
+  line-height: var(--anansi-line-height) !important;
+}
+
+html.anansi-dyslexia-font body,
+html.anansi-dyslexia-font p,
+html.anansi-dyslexia-font li,
+html.anansi-dyslexia-font h1,
+html.anansi-dyslexia-font h2,
+html.anansi-dyslexia-font h3,
+html.anansi-dyslexia-font h4,
+html.anansi-dyslexia-font span,
+html.anansi-dyslexia-font a {
+  font-family: "Atkinson Hyperlegible", "Lexend", "Verdana", "Tahoma", sans-serif !important;
+}
+
+/* Comfortable line-length constraint for main reading blocks */
+html.anansi-constrain-width main,
+html.anansi-constrain-width article {
+  max-width: 72ch !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* Soft tinted reading themes (Irlen / visual stress reduction) */
+html.anansi-tint-cream,
+html.anansi-tint-cream body {
+  background-color: #faf3e0 !important;
+  color: #23211c !important;
+}
+
+html.anansi-tint-cream article,
+html.anansi-tint-cream main,
+html.anansi-tint-cream section,
+html.anansi-tint-cream p {
+  background-color: transparent !important;
+  color: #23211c !important;
+}
+
+html.anansi-tint-sage,
+html.anansi-tint-sage body {
+  background-color: #eef4ee !important;
+  color: #1d2620 !important;
+}
+
+html.anansi-tint-sage article,
+html.anansi-tint-sage main,
+html.anansi-tint-sage section,
+html.anansi-tint-sage p {
+  background-color: transparent !important;
+  color: #1d2620 !important;
+}
+
+html.anansi-tint-sky,
+html.anansi-tint-sky body {
+  background-color: #eaf2f8 !important;
+  color: #182430 !important;
+}
+
+html.anansi-tint-sky article,
+html.anansi-tint-sky main,
+html.anansi-tint-sky section,
+html.anansi-tint-sky p {
+  background-color: transparent !important;
+  color: #182430 !important;
+}
+
+html.anansi-tint-night,
+html.anansi-tint-night body {
+  background-color: #181b20 !important;
+  color: #e6e8ec !important;
+}
+
+html.anansi-tint-night article,
+html.anansi-tint-night main,
+html.anansi-tint-night section,
+html.anansi-tint-night p,
+html.anansi-tint-night h1,
+html.anansi-tint-night h2,
+html.anansi-tint-night h3,
+html.anansi-tint-night li {
+  background-color: transparent !important;
+  color: #e6e8ec !important;
+}
+
+html.anansi-tint-night a {
+  color: #8cc4ff !important;
+}
+
+/* Sensory Calm: mute hyper-saturated hues & pause animations */
+html.anansi-calm-sensory {
+  filter: saturate(0.68) contrast(0.94);
+}
+
+html.anansi-calm-sensory *,
+html.anansi-calm-sensory *::before,
+html.anansi-calm-sensory *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Clutter Reduction: softly hide peripheral distractions */
+html.anansi-reduce-clutter aside,
+html.anansi-reduce-clutter [role="complementary"],
+html.anansi-reduce-clutter [class*="ad-"],
+html.anansi-reduce-clutter [class*="promo"],
+html.anansi-reduce-clutter [class*="newsletter"],
+html.anansi-reduce-clutter [id*="cookie"] {
+  opacity: 0.16 !important;
+  transition: opacity 0.2s ease !important;
+}
+
+html.anansi-reduce-clutter aside:hover,
+html.anansi-reduce-clutter [role="complementary"]:hover {
+  opacity: 0.92 !important;
+}
+
+/* Bionic Fixation Anchor */
+.anansi-bionic-lead {
+  font-weight: 750 !important;
+}
+
+.anansi-bionic-rest {
+  font-weight: 400 !important;
+  opacity: 0.88;
+}
+
+/* Focus Reading Ruler Overlays */
+#anansi-ruler-top,
+#anansi-ruler-bottom {
+  position: fixed;
+  left: 0;
+  width: 100vw;
+  background: rgba(12, 16, 28, var(--anansi-ruler-dim));
+  pointer-events: none;
+  z-index: 2147483640;
+  transition: height 60ms linear, top 60ms linear;
+}
+
+#anansi-ruler-band {
+  position: fixed;
+  left: 0;
+  width: 100vw;
+  border-top: 2px solid rgba(99, 179, 237, 0.55);
+  border-bottom: 2px solid rgba(99, 179, 237, 0.55);
+  pointer-events: none;
+  z-index: 2147483641;
+  box-sizing: border-box;
+}
+
+/* TTS active sentence highlight */
+.anansi-tts-highlight {
+  background-color: #fde68a !important;
+  color: #1a202c !important;
+  border-radius: 4px;
+  padding: 1px 3px;
+}
+
+/* Floating Comprehension Drawer */
+#anansi-drawer {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 360px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  background: #141824;
+  color: #f3f6fc;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 14px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+  padding: 16px;
+  z-index: 2147483646;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  font-size: 14px !important;
+  line-height: 1.55 !important;
+  letter-spacing: normal !important;
+  word-spacing: normal !important;
+}
+
+#anansi-drawer * {
+  box-sizing: border-box;
+  font-family: inherit !important;
+  letter-spacing: normal !important;
+  word-spacing: normal !important;
+}
+
+.anansi-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.anansi-drawer-title {
+  font-weight: 700;
+  font-size: 15px;
+  color: #fad689;
+  margin: 0;
+}
+
+.anansi-drawer-close {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  border: none;
+  border-radius: 8px;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.anansi-drawer-close:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.anansi-metrics-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.anansi-pill {
+  background: rgba(99, 179, 237, 0.14);
+  color: #bfdbfe;
+  border: 1px solid rgba(99, 179, 237, 0.28);
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.anansi-drawer-list {
+  margin: 8px 0 12px 18px;
+  padding: 0;
+}
+
+.anansi-drawer-list li {
+  margin-bottom: 8px;
+  color: #e2e8f0;
+}
+
+.anansi-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.anansi-tag {
+  background: rgba(250, 214, 137, 0.14);
+  color: #fad689;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 12px;
+}
+
+.anansi-drawer-note {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 8px;
+}
